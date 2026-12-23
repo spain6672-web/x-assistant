@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101116">
+    <meta name="description" content="A thoughtful AI assistant, ready when you are.">
+    <title>X Assistant</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="/" aria-label="X Assistant home">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span class="brand-name">x<span>assistant</span></span>
+        </a>
+        <button class="new-chat" id="new-chat" type="button">
+          <span aria-hidden="true">＋</span> New chat
+          <kbd>⌘ K</kbd>
+        </button>
+        <p class="nav-label">YOUR SPACE</p>
+        <div class="nav-item active"><span aria-hidden="true">◈</span> Conversation</div>
+        <div class="sidebar-bottom">
+          <div class="model-badge"><span class="model-dot"></span><span><b>Gemini 2.5 Flash</b><small>Fast, thoughtful replies</small></span></div>
+          <p class="sidebar-note">Your conversations stay in this browser.</p>
+        </div>
+      </aside>
+
+      <main class="main-panel">
+        <header class="topbar">
+          <button class="mobile-brand" id="mobile-new-chat" type="button" aria-label="Start a new chat">
+            <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span class="brand-name">x<span>assistant</span></span>
+          </button>
+          <div class="topbar-title"><span>Personal assistant</span><span class="topbar-separator">/</span><span id="conversation-title">New conversation</span></div>
+          <div class="connection-state" id="connection-state"><span class="connection-dot"></span><span>Ready</span></div>
+        </header>
+
+        <section class="conversation" id="conversation" aria-live="polite" aria-label="Chat messages">
+          <div class="welcome" id="welcome">
+            <div class="welcome-orb" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+            <p class="eyebrow">A LITTLE HELP GOES A LONG WAY</p>
+            <h1>Good ideas start<br>with a <span>conversation.</span></h1>
+            <p class="welcome-copy">Ask a question, work through an idea, or just see where a thought takes you.</p>
+            <div class="suggestions" aria-label="Try asking">
+              <button class="suggestion" type="button" data-prompt="Help me plan a calm, productive week">
+                <span class="suggestion-icon lavender">✳</span><span><b>Find your focus</b><small>Plan a calm, productive week</small></span><span class="suggestion-arrow">↗</span>
+              </button>
+              <button class="suggestion" type="button" data-prompt="Explain a tricky idea in a simple way">
+                <span class="suggestion-icon mint">◌</span><span><b>Make it make sense</b><small>Untangle a tricky idea</small></span><span class="suggestion-arrow">↗</span>
+              </button>
+              <button class="suggestion" type="button" data-prompt="Help me brainstorm a fresh idea">
+                <span class="suggestion-icon peach">✦</span><span><b>Get unstuck</b><small>Brainstorm something fresh</small></span><span class="suggestion-arrow">↗</span>
+              </button>
+            </div>
+          </div>
+          <div class="messages" id="messages"></div>
+        </section>
+
+        <footer class="composer-wrap">
+          <form class="composer" id="composer">
+            <label class="sr-only" for="message-input">Your message</label>
+            <textarea id="message-input" rows="1" maxlength="8000" placeholder="Ask anything…"></textarea>
+            <div class="composer-bottom">
+              <span class="composer-hint"><span class="sparkle">✳</span> Be curious. There's no wrong place to start.</span>
+              <div class="composer-actions">
+                <span class="keyboard-hint">↵ to send</span>
+                <button class="send-button" id="send-button" type="submit" aria-label="Send message" disabled><span aria-hidden="true">↑</span></button>
+              </div>
+            </div>
+          </form>
+          <p class="disclaimer">AI can make mistakes. Trust your judgment on important things.</p>
+        </footer>
+      </main>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

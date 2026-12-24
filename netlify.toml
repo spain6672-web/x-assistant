@@ -1,0 +1,10 @@
+[build]
+  publish = "public"
+
+[[edge_functions]]
+  function = "health"
+  path = "/api/health"
+
+[[edge_functions]]
+  function = "chat"
+  path = "/api/chat"
